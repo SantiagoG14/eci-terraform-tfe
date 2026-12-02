@@ -3,8 +3,8 @@ terraform {
     organization = "example-org-9fd114"
 
     workspaces {
-      name    = "fem-eci-tfe"
-      project = "fem-eci-tfe"
+      name    = "fem-eci-tfe-root"
+      project = "fem-eci-tfe-root"
     }
   }
   required_providers {
