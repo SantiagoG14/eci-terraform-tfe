@@ -1,16 +1,16 @@
 locals {
   project = {
-    "eci-tfe" = {
-      description = "Example desc for proj"
+    "eci-project" = {
+        description = "Example desc"
     }
   }
-  workspace = {
-    "eci-tfe" = {
-      description         = "Example desc for workspace"
-      project_id          = module.project["eci-tfe"].id
-      execution_mode      = "remote"
-      vcs_repo_identifier = "SantiagoG14/eci-terraform-tfe"
 
+  workspace = {
+    "eci-github" : {
+        description = "Github workspace"
+        execution_mode = "local"
+        project_id = module.project["eci-project"].id
+        vcs_repo_identifier = "${var.github_organization_name}/eci-terraform-github"
     }
   }
 }
