@@ -8,7 +8,7 @@ locals {
   workspace = {
     "eci-terraform-github" : {
         description = "Github workspace"
-        execution_mode = ""
+        execution_mode = "local"
         project_id = module.project["eci-project"].id
         vcs_repo_identifier = "${var.github_organization_name}/eci-terraform-github"
     }
