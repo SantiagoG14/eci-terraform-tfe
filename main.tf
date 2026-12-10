@@ -40,6 +40,7 @@ module "workspace" {
   description    = each.value.description
   project_id     = each.value.project_id
   execution_mode = each.value.execution_mode
+  variables      = try(each.value.variables, [])
 
   organization_name = var.organization_name
 
@@ -47,4 +48,5 @@ module "workspace" {
     github_app_installation_id = data.tfe_github_app_installation.this.id
     identifier                 = each.value.vcs_repo_identifier
   }
+
 }
